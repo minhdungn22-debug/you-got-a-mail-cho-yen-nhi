@@ -1359,6 +1359,20 @@
 
         /* ----- Background music: I Love You So — The Walters (file nhạc phát ngay trong trang) ----- */
         var audio = document.getElementById("bgAudio");
+        /* Bản xuất file đơn (GitHub Pages/QR) nhúng nhạc dạng data:application/octet-stream
+           khiến trình duyệt điện thoại không phát được. Đổi lại đúng audio/mpeg trước khi phát. */
+        function fixAudioSrc() {
+          if (!audio) return;
+          var src = audio.getAttribute("src") || "";
+          if (src.indexOf("data:") === 0 && src.indexOf("data:audio/") !== 0) {
+            var comma = src.indexOf(",");
+            if (comma > 0) {
+              audio.setAttribute("src", "data:audio/mpeg;base64," + src.slice(comma + 1));
+              try { audio.load(); } catch (e) {}
+            }
+          }
+        }
+        fixAudioSrc();
         var musicOn = false, musicWanted = true;
         var dock = document.getElementById("musicDock");
         var toggle = document.getElementById("musicToggle");
@@ -1390,8 +1404,10 @@
         function playMusic() {
           musicWanted = true;
           if (!audio) return;
+          fixAudioSrc();
           try {
             audio.volume = 0.85;
+            if (audio.error) { try { audio.load(); } catch (e) {} }
             var p = audio.play();
             if (p && p.catch) p.catch(function () {
               musicOn = false; renderMusic();
@@ -1407,6 +1423,10 @@
         if (audio) {
           audio.addEventListener("play", function () { musicOn = true; renderMusic(); renderProgress(); });
           audio.addEventListener("pause", function () { musicOn = false; renderMusic(); });
+          audio.addEventListener("error", function () {
+            musicOn = false; renderMusic();
+            status.textContent = "Nhạc chưa tải xong · chạm nút ▶ để thử lại nhé";
+          }, true);
           // Bản đầy đủ 2:40 — thanh tiến trình chạy theo bài, hết bài tự lặp lại từ đầu (thuộc tính loop)
           audio.addEventListener("timeupdate", renderProgress);
           audio.addEventListener("loadedmetadata", renderProgress);
