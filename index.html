@@ -703,48 +703,54 @@
       #snow { max-width: 100vw; overflow: hidden; }
       #snow canvas { max-width: 100%; }
       #s0 { overflow-x: clip; }
-      #s0.active { justify-content: center; padding-top: 4.2rem; }
+      #s0.active { justify-content: center; padding-top: 3.8rem; }
       .lock-wrap { max-width: 460px; }
-      .lock-title { font-family: "Great Vibes", "Dancing Script", cursive; color: #fff; font-size: clamp(3rem, 11vw, 4.3rem); font-weight: 400; line-height: 1.12; text-align: center; margin: 1.2rem 0 0.2rem; padding: 0 0.7em; text-shadow: 0 3px 16px rgba(90, 10, 40, 0.4); }
-      .lock-sub { color: #ffe3ec; text-align: center; font-weight: 500; margin: 0 0 1.7rem; max-width: 24rem; }
+      .lock-title { font-family: "Great Vibes", "Dancing Script", cursive; color: #fff; font-size: clamp(2.9rem, 11vw, 4.3rem); font-weight: 400; line-height: 1.12; text-align: center; margin: 0.7rem 0 0.2rem; padding: 0 0.7em; text-shadow: 0 3px 16px rgba(90, 10, 40, 0.4); }
+      .lock-sub { color: #ffe3ec; text-align: center; font-weight: 500; margin: 0 0 1.35rem; max-width: 24rem; }
       .lock-card {
         position: relative; width: 100%; text-align: center;
         background: linear-gradient(180deg, #fffafc 0%, #ffeef4 58%, #ffd9e5 100%);
         border: 3px solid #fff; border-radius: 28px;
         box-shadow: 0 22px 44px rgba(80, 8, 36, 0.38), inset 0 0 0 2px rgba(231, 155, 180, 0.45);
-        padding: 2rem 1.5rem 1.6rem;
+        padding: 1.5rem 1.25rem 1.7rem;
       }
       .lock-card::before { content: ""; position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-3deg); width: 104px; height: 24px; background: repeating-linear-gradient(45deg, rgba(255, 183, 205, 0.95) 0 10px, rgba(255, 217, 229, 0.95) 10px 20px); border: 1px solid rgba(198, 91, 127, 0.28); border-radius: 3px; z-index: 2; }
       .lock-card::after { content: "♡ ✿ ♡"; position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%); background: #fff; color: #c65b7f; font-size: 0.82rem; letter-spacing: 0.28em; padding: 0.3rem 0.8rem 0.3rem 1.05rem; border-radius: 999px; border: 2px solid #ffd9e5; box-shadow: 0 6px 14px rgba(80, 8, 36, 0.28); white-space: nowrap; }
-      .lock-heart { width: 96px; height: 96px; margin: 0 auto 0.4rem; display: block; filter: drop-shadow(0 10px 16px rgba(176, 48, 84, 0.35)); animation: sealPulse 2s ease-in-out infinite; }
-      .lock-form { display: flex; flex-direction: column; align-items: center; gap: 0.85rem; }
-      .lock-label { font-family: "Baloo 2", "Quicksand", sans-serif; font-weight: 800; color: #a63d5f; font-size: 1.08rem; }
-      .lock-input {
-        width: min(300px, 100%); min-height: 3.6rem; text-align: center;
-        font-family: "Baloo 2", "Quicksand", sans-serif; font-weight: 800; font-size: 1.55rem; letter-spacing: 0.14em;
-        color: #a63d5f; caret-color: #c65b7f; background: #fff;
-        border: 2.5px solid #e79bb4; border-radius: 999px; padding: 0.65rem 1rem 0.65rem 1.14rem;
-        box-shadow: inset 0 3px 10px rgba(198, 91, 127, 0.16); outline: none;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      }
-      .lock-input::placeholder { color: #e0a9bc; font-size: 1.15rem; letter-spacing: 0.22em; }
-      .lock-input:focus { border-color: #c65b7f; box-shadow: 0 0 0 4px rgba(255, 143, 171, 0.35), inset 0 3px 10px rgba(198, 91, 127, 0.14); }
-      .lock-input:disabled { opacity: 0.75; }
+      .lock-heart { width: 78px; height: 78px; margin: 0 auto 0.2rem; display: block; filter: drop-shadow(0 10px 16px rgba(176, 48, 84, 0.35)); animation: sealPulse 2s ease-in-out infinite; }
+      .lock-pad-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+      .lock-label { font-family: "Baloo 2", "Quicksand", sans-serif; font-weight: 800; color: #a63d5f; font-size: 1.08rem; margin: 0; }
+      .lock-dots { display: flex; gap: 0.42rem; justify-content: center; align-items: center; min-height: 2rem; }
+      .lock-dot { font-size: 1.55rem; line-height: 1; color: #efb7ca; transition: color 0.18s ease; }
+      .lock-dot.filled { color: #d6336c; text-shadow: 0 3px 8px rgba(214, 51, 108, 0.4); }
+      .lock-dot.pop { animation: lockDotPop 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.5) both; }
+      @keyframes lockDotPop { 0% { transform: scale(0.4) rotate(-14deg); } 60% { transform: scale(1.45) rotate(6deg); } 100% { transform: scale(1.12) rotate(0deg); } }
+      .lock-card.unlocked .lock-dot.filled { color: #e8a13a; }
       .lock-hint { margin: 0; background: #ffd9e5; color: #8f3353; border: 2px solid #fff; border-radius: 999px; padding: 0.38rem 1rem; font-family: "Baloo 2", "Quicksand", sans-serif; font-weight: 700; font-size: 0.95rem; transform: rotate(-1.5deg); box-shadow: 0 6px 14px rgba(80, 8, 36, 0.18), inset 0 0 0 1.5px rgba(198, 91, 127, 0.3); }
-      .lock-btn {
-        min-height: 3.4rem; padding: 0.75rem 2.4rem; border: 0; border-radius: 999px; cursor: pointer;
-        background: linear-gradient(180deg, #e56b98, #b03054); color: #fff;
-        font-family: "Baloo 2", "Quicksand", sans-serif; font-weight: 800; font-size: 1.12rem; letter-spacing: 0.02em;
-        box-shadow: 4px 4px 0 rgba(90, 10, 40, 0.45), 0 12px 24px rgba(176, 48, 84, 0.4);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-        -webkit-tap-highlight-color: transparent;
+      .lock-keypad { display: grid; grid-template-columns: repeat(3, 4.1rem); gap: 0.65rem; justify-content: center; margin-top: 0.15rem; }
+      .lock-key {
+        width: 4.1rem; height: 4.1rem; min-height: 4.1rem; border-radius: 50%; cursor: pointer;
+        border: 2.5px solid #fff; background: linear-gradient(180deg, #ffffff, #ffe3ec);
+        color: #a63d5f; font-family: "Baloo 2", "Quicksand", sans-serif; font-weight: 800; font-size: 1.55rem; line-height: 1;
+        box-shadow: 0 5px 0 rgba(198, 91, 127, 0.45), 0 10px 18px rgba(122, 32, 62, 0.2), inset 0 0 0 1.5px rgba(231, 155, 180, 0.5);
+        transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+        -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
       }
-      .lock-btn:hover { transform: translate(-1px, -2px); box-shadow: 5px 6px 0 rgba(90, 10, 40, 0.45), 0 16px 28px rgba(176, 48, 84, 0.42); }
-      .lock-btn:active { transform: scale(0.97); }
-      .lock-btn:disabled { cursor: default; opacity: 0.85; transform: none; }
+      .lock-key:hover { background: linear-gradient(180deg, #fff5f8, #ffd9e5); transform: translateY(-2px); }
+      .lock-key:active, .lock-key.pressed { transform: translateY(3px) scale(0.95); background: linear-gradient(180deg, #ffb3c6, #ff8fab); color: #fff; box-shadow: 0 1px 0 rgba(198, 91, 127, 0.45), 0 4px 10px rgba(122, 32, 62, 0.25), inset 0 0 0 1.5px rgba(255, 255, 255, 0.6); }
+      .lock-key:focus-visible { outline: 3px solid #c65b7f; outline-offset: 3px; }
+      .lock-key:disabled { cursor: default; opacity: 0.65; transform: none; }
+      .lock-key-back { background: linear-gradient(180deg, #ffe9a8, #ffd9a0); color: #8a5a10; font-size: 1.35rem; box-shadow: 0 5px 0 rgba(201, 138, 61, 0.5), 0 10px 18px rgba(122, 32, 62, 0.18), inset 0 0 0 1.5px rgba(217, 164, 65, 0.45); }
+      .lock-key-flower { display: flex; align-items: center; justify-content: center; color: #e79bb4; font-size: 1.4rem; }
+      .lock-key-back { display: flex; align-items: center; justify-content: center; }
+      .lock-key-back svg { display: block; pointer-events: none; }
       .lock-msg { margin: 0; min-height: 1.55em; color: #8f3353; font-weight: 600; font-size: 0.98rem; }
       .lock-msg.err { color: #b03054; }
-      .lock-note { display: block; margin-top: 0.9rem; color: #a96a7e; font-size: 0.86rem; font-weight: 500; }
+      .lock-note { display: block; margin-top: 0.7rem; color: #a96a7e; font-size: 0.86rem; font-weight: 500; }
+      @media (max-width: 380px) {
+        .lock-keypad { grid-template-columns: repeat(3, 3.7rem); gap: 0.55rem; }
+        .lock-key { width: 3.7rem; height: 3.7rem; min-height: 3.7rem; font-size: 1.4rem; }
+        .lock-dots { gap: 0.3rem; } .lock-dot { font-size: 1.35rem; }
+      }
       .lock-card.shake { animation: lockShake 0.45s ease; }
       @keyframes lockShake { 0%, 100% { transform: translateX(0); } 18% { transform: translateX(-9px) rotate(-0.6deg); } 38% { transform: translateX(8px) rotate(0.6deg); } 58% { transform: translateX(-6px); } 78% { transform: translateX(4px); } }
       .lock-card.unlocked .lock-heart { animation: lockPop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.4) both; }
@@ -752,7 +758,7 @@
       .lock-card.unlocked .lock-shackle { transform: rotate(-34deg) translate(-2px, -3px); }
       @keyframes lockPop { 0% { transform: scale(1) rotate(0deg); } 45% { transform: scale(1.22) rotate(-6deg); } 100% { transform: scale(1.1) rotate(3deg); } }
       @media (prefers-reduced-motion: reduce) {
-        .lock-heart, .lock-card.shake, .lock-card.unlocked .lock-heart { animation: none !important; }
+        .lock-heart, .lock-card.shake, .lock-card.unlocked .lock-heart, .lock-dot.pop { animation: none !important; }
       }
     </style>
   </head>
@@ -789,7 +795,7 @@
       <div class="wrap lock-wrap">
         <div class="sticker-row" style="margin-top:0.6rem" aria-hidden="true"><span class="sticker-pill pink">✿ for Angel only</span><span class="sticker-pill white">D's little lock ♡</span></div>
         <h1 class="lock-title"><span class="glitter">a little lock for Angel</span></h1>
-        <p class="lock-sub">Phong bì của D đang khóa nè. Nhập đúng mật khẩu mới mở được thư nhé ♡</p>
+        <p class="lock-sub">Phong bì của D đang khóa nè. Bấm đúng mật khẩu mới mở được thư nhé ♡</p>
         <div class="lock-card" id="lockCard">
           <svg style="position:absolute;top:-26px;right:-14px;width:86px;height:80px;z-index:3;pointer-events:none;filter:drop-shadow(0 8px 12px rgba(90,10,40,.3));transform-origin:50% 32%;animation:bowWiggle 3.4s ease-in-out infinite" viewBox="0 0 200 186" aria-hidden="true">
             <path d="M93 92 C86 122 76 150 58 182 L78 173 L88 186 C95 154 99 120 100 96 Z" fill="#f78fb4"/>
@@ -809,14 +815,29 @@
             <circle cx="50" cy="52" r="6" fill="#fffafc"/>
             <rect x="46.8" y="55" width="6.4" height="13" rx="3.2" fill="#fffafc"/>
           </svg>
-          <form class="lock-form" id="lockForm" novalidate>
-            <label class="lock-label" for="lockInput">Mật khẩu của Angel ♡</label>
-            <input class="lock-input" id="lockInput" type="text" inputmode="numeric" pattern="[0-9/]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="10" enterkeyhint="go" placeholder="DD/MM/YYYY" aria-describedby="lockHint lockMsg" />
-            <p class="lock-hint" id="lockHint">gợi ý: ngày sinh của Angel ♡</p>
-            <button class="lock-btn" id="lockBtn" type="submit">Mở khóa ♡</button>
+          <div class="lock-pad-wrap">
+            <p class="lock-label" id="lockLabel">Mật khẩu của Angel ♡</p>
+            <div class="lock-dots" id="lockDots" role="status" aria-label="Đã bấm 0 trên 8 số" aria-describedby="lockHint lockMsg">
+              <span class="lock-dot" aria-hidden="true">♡</span><span class="lock-dot" aria-hidden="true">♡</span><span class="lock-dot" aria-hidden="true">♡</span><span class="lock-dot" aria-hidden="true">♡</span><span class="lock-dot" aria-hidden="true">♡</span><span class="lock-dot" aria-hidden="true">♡</span><span class="lock-dot" aria-hidden="true">♡</span><span class="lock-dot" aria-hidden="true">♡</span>
+            </div>
+            <p class="lock-hint" id="lockHint">gợi ý: mật khẩu có 8 số thôi ♡</p>
+            <div class="lock-keypad" id="lockKeypad" role="group" aria-labelledby="lockLabel">
+              <button class="lock-key" type="button" data-key="1" aria-label="Số 1">1</button>
+              <button class="lock-key" type="button" data-key="2" aria-label="Số 2">2</button>
+              <button class="lock-key" type="button" data-key="3" aria-label="Số 3">3</button>
+              <button class="lock-key" type="button" data-key="4" aria-label="Số 4">4</button>
+              <button class="lock-key" type="button" data-key="5" aria-label="Số 5">5</button>
+              <button class="lock-key" type="button" data-key="6" aria-label="Số 6">6</button>
+              <button class="lock-key" type="button" data-key="7" aria-label="Số 7">7</button>
+              <button class="lock-key" type="button" data-key="8" aria-label="Số 8">8</button>
+              <button class="lock-key" type="button" data-key="9" aria-label="Số 9">9</button>
+              <span class="lock-key-flower" aria-hidden="true">✿</span>
+              <button class="lock-key" type="button" data-key="0" aria-label="Số 0">0</button>
+              <button class="lock-key lock-key-back" type="button" data-key="back" aria-label="Xóa số cuối"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5H9L2 12l7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6M18 9l-6 6"/></svg></button>
+            </div>
             <p class="lock-msg" id="lockMsg" aria-live="polite"></p>
-          </form>
-          <small class="lock-note">Chỉ nhập số thôi nè, dấu / sẽ tự hiện khi N gõ ♡</small>
+          </div>
+          <small class="lock-note">Mò xem con số nào quan trọng với D nè, đủ 8 số khóa tự kiểm tra luôn ♡</small>
         </div>
       </div>
     </section>
@@ -1508,35 +1529,40 @@
         });
         renderMusic();
 
-        // Khóa mật khẩu: chỉ nhập số, tự định dạng DD/MM/YYYY khi gõ
-        var lockForm = document.getElementById("lockForm");
-        var lockInput = document.getElementById("lockInput");
-        var lockBtn = document.getElementById("lockBtn");
+        // Khóa mật khẩu: bàn phím số trên web, 8 chấm trái tim, đủ 8 số tự kiểm tra
+        var lockKeypad = document.getElementById("lockKeypad");
+        var lockDots = document.getElementById("lockDots");
         var lockCard = document.getElementById("lockCard");
         var lockMsg = document.getElementById("lockMsg");
+        var lockEntered = "";
+        var lockChecking = false;
         var lockTries = 0;
         var lockWrongMsgs = [
-          "Chưa đúng rồi Angel ơi, thử lại nhé ♡",
-          "Hmm, ngày này chưa phải nè. Gợi ý ở trên đó ♡",
-          "Suýt nữa thôi, N nghĩ kỹ lại ngày đặc biệt của mình nhé ♡"
+          "Chưa đúng rồi Angel ơi, bấm lại nhé ♡",
+          "Hmm, 8 số này chưa phải nè. Mò tiếp đi Angel ♡",
+          "Suýt nữa thôi, N nghĩ kỹ lại con số quan trọng với D nhé ♡"
         ];
-        function lockDigits() {
-          return (lockInput.value || "").replace(/\D/g, "").slice(0, 8);
-        }
-        if (lockInput) {
-          lockInput.addEventListener("input", function () {
-            var d = lockDigits();
-            var shown = d;
-            if (d.length > 4) shown = d.slice(0, 2) + "/" + d.slice(2, 4) + "/" + d.slice(4);
-            else if (d.length > 2) shown = d.slice(0, 2) + "/" + d.slice(2);
-            if (lockInput.value !== shown) lockInput.value = shown;
-            if (lockMsg && lockMsg.classList.contains("err")) {
-              lockMsg.textContent = "";
-              lockMsg.classList.remove("err");
+        function renderLockDots(popLast) {
+          if (!lockDots) return;
+          var dots = lockDots.querySelectorAll(".lock-dot");
+          for (var i = 0; i < dots.length; i++) {
+            var filled = i < lockEntered.length;
+            dots[i].textContent = filled ? "♥" : "♡";
+            dots[i].classList.toggle("filled", filled);
+            dots[i].classList.remove("pop");
+            if (popLast && filled && i === lockEntered.length - 1) {
+              void dots[i].offsetWidth;
+              dots[i].classList.add("pop");
             }
-          });
+          }
+          lockDots.setAttribute("aria-label", "Đã bấm " + lockEntered.length + " trên 8 số");
         }
-        /* Chỉ giữ bản băm của mật khẩu, không để ngày sinh dạng chữ rõ trong trang */
+        function setLockKeysDisabled(disabled) {
+          if (!lockKeypad) return;
+          var keys = lockKeypad.querySelectorAll(".lock-key");
+          for (var i = 0; i < keys.length; i++) keys[i].disabled = disabled;
+        }
+        /* Chỉ giữ bản băm của mật khẩu, không để mật khẩu dạng chữ rõ trong trang */
         var LOCK_HASH = "91e213e7ba7b896e989d8f8851b9251fa56b220b05eaea85f42a761edcdc29de";
         function lockFallback(digits) {
           var h = 0x811c9dc5;
@@ -1559,18 +1585,13 @@
             cb(lockFallback(digits));
           }
         }
-        if (lockForm) {
-          lockForm.addEventListener("submit", function (e) {
-            e.preventDefault();
-            if (unlocked) return;
-            lockCheck(lockDigits(), function (ok) {
+        function tryUnlock() {
+          lockCheck(lockEntered, function (ok) {
             if (ok) {
               unlocked = true;
               lockCard.classList.remove("shake");
               lockCard.classList.add("unlocked");
-              lockInput.disabled = true;
-              lockBtn.disabled = true;
-              lockBtn.textContent = "Đã mở khóa ♡";
+              setLockKeysDisabled(true);
               lockMsg.classList.remove("err");
               lockMsg.textContent = "Đúng rồi nè Angel ♡ Đang mở phong bì cho N…";
               var lockTitle = document.querySelector("#s0 .lock-title");
@@ -1594,12 +1615,48 @@
               void lockCard.offsetWidth;
               lockCard.classList.add("shake");
               if (!reduceMotion && navigator.vibrate) { try { navigator.vibrate(50); } catch (err) {} }
-              lockInput.focus();
-              try { lockInput.setSelectionRange(lockInput.value.length, lockInput.value.length); } catch (err) {}
+              setTimeout(function () {
+                lockEntered = "";
+                lockChecking = false;
+                renderLockDots(false);
+              }, reduceMotion ? 60 : 500);
             }
-            });
           });
         }
+        function pressLockKey(key) {
+          if (unlocked || lockChecking) return;
+          if (key === "back") {
+            if (!lockEntered.length) return;
+            lockEntered = lockEntered.slice(0, -1);
+            renderLockDots(false);
+            return;
+          }
+          if (!/^[0-9]$/.test(key) || lockEntered.length >= 8) return;
+          if (lockMsg && lockMsg.classList.contains("err")) {
+            lockMsg.textContent = "";
+            lockMsg.classList.remove("err");
+          }
+          lockEntered += key;
+          renderLockDots(true);
+          if (!reduceMotion && navigator.vibrate) { try { navigator.vibrate(12); } catch (err) {} }
+          if (lockEntered.length === 8) {
+            lockChecking = true;
+            setTimeout(tryUnlock, reduceMotion ? 60 : 320);
+          }
+        }
+        if (lockKeypad) {
+          lockKeypad.addEventListener("click", function (e) {
+            var btn = e.target.closest ? e.target.closest(".lock-key") : null;
+            if (!btn || btn.disabled) return;
+            pressLockKey(btn.getAttribute("data-key"));
+          });
+        }
+        document.addEventListener("keydown", function (e) {
+          if (unlocked || !document.body.classList.contains("locked")) return;
+          if (/^[0-9]$/.test(e.key)) pressLockKey(e.key);
+          else if (e.key === "Backspace") { e.preventDefault(); pressLockKey("back"); }
+        });
+        renderLockDots(false);
 
         // Envelope opening
         var openBtn = document.getElementById("openBtn");
