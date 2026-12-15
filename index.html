@@ -697,9 +697,66 @@
         .deco-dog, .spark-heart, .spark-flake { animation: none !important; }
         .screen.active .deco-postmark { animation: none !important; opacity: 0.85; }
       }
+
+      /* ===== Màn khóa mật khẩu: hồng/trắng Angel, trước phong bì ===== */
+      body.locked .dots, body.locked .music-dock, body.locked .music-hint { display: none !important; }
+      #snow { max-width: 100vw; overflow: hidden; }
+      #snow canvas { max-width: 100%; }
+      #s0 { overflow-x: clip; }
+      #s0.active { justify-content: center; padding-top: 4.2rem; }
+      .lock-wrap { max-width: 460px; }
+      .lock-title { font-family: "Great Vibes", "Dancing Script", cursive; color: #fff; font-size: clamp(3rem, 11vw, 4.3rem); font-weight: 400; line-height: 1.12; text-align: center; margin: 1.2rem 0 0.2rem; padding: 0 0.7em; text-shadow: 0 3px 16px rgba(90, 10, 40, 0.4); }
+      .lock-sub { color: #ffe3ec; text-align: center; font-weight: 500; margin: 0 0 1.7rem; max-width: 24rem; }
+      .lock-card {
+        position: relative; width: 100%; text-align: center;
+        background: linear-gradient(180deg, #fffafc 0%, #ffeef4 58%, #ffd9e5 100%);
+        border: 3px solid #fff; border-radius: 28px;
+        box-shadow: 0 22px 44px rgba(80, 8, 36, 0.38), inset 0 0 0 2px rgba(231, 155, 180, 0.45);
+        padding: 2rem 1.5rem 1.6rem;
+      }
+      .lock-card::before { content: ""; position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-3deg); width: 104px; height: 24px; background: repeating-linear-gradient(45deg, rgba(255, 183, 205, 0.95) 0 10px, rgba(255, 217, 229, 0.95) 10px 20px); border: 1px solid rgba(198, 91, 127, 0.28); border-radius: 3px; z-index: 2; }
+      .lock-card::after { content: "♡ ✿ ♡"; position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%); background: #fff; color: #c65b7f; font-size: 0.82rem; letter-spacing: 0.28em; padding: 0.3rem 0.8rem 0.3rem 1.05rem; border-radius: 999px; border: 2px solid #ffd9e5; box-shadow: 0 6px 14px rgba(80, 8, 36, 0.28); white-space: nowrap; }
+      .lock-heart { width: 96px; height: 96px; margin: 0 auto 0.4rem; display: block; filter: drop-shadow(0 10px 16px rgba(176, 48, 84, 0.35)); animation: sealPulse 2s ease-in-out infinite; }
+      .lock-form { display: flex; flex-direction: column; align-items: center; gap: 0.85rem; }
+      .lock-label { font-family: "Baloo 2", "Quicksand", sans-serif; font-weight: 800; color: #a63d5f; font-size: 1.08rem; }
+      .lock-input {
+        width: min(300px, 100%); min-height: 3.6rem; text-align: center;
+        font-family: "Baloo 2", "Quicksand", sans-serif; font-weight: 800; font-size: 1.55rem; letter-spacing: 0.14em;
+        color: #a63d5f; caret-color: #c65b7f; background: #fff;
+        border: 2.5px solid #e79bb4; border-radius: 999px; padding: 0.65rem 1rem 0.65rem 1.14rem;
+        box-shadow: inset 0 3px 10px rgba(198, 91, 127, 0.16); outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .lock-input::placeholder { color: #e0a9bc; font-size: 1.15rem; letter-spacing: 0.22em; }
+      .lock-input:focus { border-color: #c65b7f; box-shadow: 0 0 0 4px rgba(255, 143, 171, 0.35), inset 0 3px 10px rgba(198, 91, 127, 0.14); }
+      .lock-input:disabled { opacity: 0.75; }
+      .lock-hint { margin: 0; background: #ffd9e5; color: #8f3353; border: 2px solid #fff; border-radius: 999px; padding: 0.38rem 1rem; font-family: "Baloo 2", "Quicksand", sans-serif; font-weight: 700; font-size: 0.95rem; transform: rotate(-1.5deg); box-shadow: 0 6px 14px rgba(80, 8, 36, 0.18), inset 0 0 0 1.5px rgba(198, 91, 127, 0.3); }
+      .lock-btn {
+        min-height: 3.4rem; padding: 0.75rem 2.4rem; border: 0; border-radius: 999px; cursor: pointer;
+        background: linear-gradient(180deg, #e56b98, #b03054); color: #fff;
+        font-family: "Baloo 2", "Quicksand", sans-serif; font-weight: 800; font-size: 1.12rem; letter-spacing: 0.02em;
+        box-shadow: 4px 4px 0 rgba(90, 10, 40, 0.45), 0 12px 24px rgba(176, 48, 84, 0.4);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .lock-btn:hover { transform: translate(-1px, -2px); box-shadow: 5px 6px 0 rgba(90, 10, 40, 0.45), 0 16px 28px rgba(176, 48, 84, 0.42); }
+      .lock-btn:active { transform: scale(0.97); }
+      .lock-btn:disabled { cursor: default; opacity: 0.85; transform: none; }
+      .lock-msg { margin: 0; min-height: 1.55em; color: #8f3353; font-weight: 600; font-size: 0.98rem; }
+      .lock-msg.err { color: #b03054; }
+      .lock-note { display: block; margin-top: 0.9rem; color: #a96a7e; font-size: 0.86rem; font-weight: 500; }
+      .lock-card.shake { animation: lockShake 0.45s ease; }
+      @keyframes lockShake { 0%, 100% { transform: translateX(0); } 18% { transform: translateX(-9px) rotate(-0.6deg); } 38% { transform: translateX(8px) rotate(0.6deg); } 58% { transform: translateX(-6px); } 78% { transform: translateX(4px); } }
+      .lock-card.unlocked .lock-heart { animation: lockPop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.4) both; }
+      .lock-shackle { transform-box: view-box; transform-origin: 34% 44%; transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.35); }
+      .lock-card.unlocked .lock-shackle { transform: rotate(-34deg) translate(-2px, -3px); }
+      @keyframes lockPop { 0% { transform: scale(1) rotate(0deg); } 45% { transform: scale(1.22) rotate(-6deg); } 100% { transform: scale(1.1) rotate(3deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        .lock-heart, .lock-card.shake, .lock-card.unlocked .lock-heart { animation: none !important; }
+      }
     </style>
   </head>
-  <body>
+  <body class="locked">
     <div id="snow" aria-hidden="true"></div>
     <div class="lights" aria-hidden="true"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
     <div class="garland" aria-hidden="true"><i style="--h:10px"><b class="pine">❧</b></i><i style="--h:20px"><b class="ball-pink">●</b></i><i style="--h:12px"><b class="gstar">★</b></i><i style="--h:22px"><b class="ball-gold">●</b></i><i style="--h:11px"><b class="gbow">✿</b></i><i style="--h:19px"><b class="ball-white">●</b></i><i style="--h:12px"><b class="pine">❧</b></i><i style="--h:21px"><b class="ball-pink">●</b></i><i style="--h:10px"><b class="gstar">★</b></i><i style="--h:18px"><b class="ball-gold">●</b></i><i style="--h:12px"><b class="pine">❧</b></i></div>
@@ -721,8 +778,51 @@
       <button class="music-toggle" id="musicToggle" aria-label="Bật nhạc nền I Love You So" aria-pressed="false">▶</button>
     </div>
 
+    <!-- ============ SCREEN 0 · Khóa mật khẩu cho Angel ============ -->
+    <section class="screen active" id="s0" aria-label="Màn khóa mật khẩu">
+      <div class="stars" aria-hidden="true">
+        <svg class="star" style="left:7%;top:14%" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
+        <svg class="star cream" style="left:15%;top:66%" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
+        <svg class="star" style="right:9%;top:22%" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
+        <svg class="star cream" style="right:16%;bottom:16%" width="15" height="15" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
+      </div>
+      <div class="wrap lock-wrap">
+        <div class="sticker-row" style="margin-top:0.6rem" aria-hidden="true"><span class="sticker-pill pink">✿ for Angel only</span><span class="sticker-pill white">D's little lock ♡</span></div>
+        <h1 class="lock-title"><span class="glitter">a little lock for Angel</span></h1>
+        <p class="lock-sub">Phong bì của D đang khóa nè. Nhập đúng mật khẩu mới mở được thư nhé ♡</p>
+        <div class="lock-card" id="lockCard">
+          <svg style="position:absolute;top:-26px;right:-14px;width:86px;height:80px;z-index:3;pointer-events:none;filter:drop-shadow(0 8px 12px rgba(90,10,40,.3));transform-origin:50% 32%;animation:bowWiggle 3.4s ease-in-out infinite" viewBox="0 0 200 186" aria-hidden="true">
+            <path d="M93 92 C86 122 76 150 58 182 L78 173 L88 186 C95 154 99 120 100 96 Z" fill="#f78fb4"/>
+            <path d="M107 92 C114 122 124 150 142 182 L122 173 L112 186 C105 154 101 120 100 96 Z" fill="#f78fb4"/>
+            <path d="M97 74 C62 22 16 14 9 44 C2 76 56 92 97 84 Z" fill="#ffc7da"/>
+            <path d="M103 74 C138 22 184 14 191 44 C198 76 144 92 103 84 Z" fill="#ffc7da"/>
+            <path d="M96 76 C74 40 38 34 33 54 C28 76 68 86 96 84 Z" fill="#f78fb4" opacity="0.85"/>
+            <path d="M104 76 C126 40 162 34 167 54 C172 76 132 86 104 84 Z" fill="#f78fb4" opacity="0.85"/>
+            <path d="M22 40 C34 26 58 24 76 36 C56 30 34 34 24 48 Z" fill="#ffffff" opacity="0.8"/>
+            <path d="M178 40 C166 26 142 24 124 36 C144 30 166 34 176 48 Z" fill="#ffffff" opacity="0.8"/>
+            <rect x="87" y="58" width="26" height="34" rx="11" fill="#f282ab"/>
+          </svg>
+          <svg class="lock-heart" viewBox="0 0 100 100" aria-hidden="true">
+            <path class="lock-shackle" d="M34 44 V32 a16 16 0 0 1 32 0 v12" fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/>
+            <path d="M50 90S14 66 14 42c0-11 8-18 17.5-18C39 24 46 28 50 34c4-6 11-10 18.5-10C78 24 86 31 86 42c0 24-36 48-36 48z" fill="#ff8fab" stroke="#ffffff" stroke-width="3.5"/>
+            <path d="M28 34c3-4 8-6 13-5-5 1-9 4-11 8z" fill="#ffffff" opacity="0.75"/>
+            <circle cx="50" cy="52" r="6" fill="#fffafc"/>
+            <rect x="46.8" y="55" width="6.4" height="13" rx="3.2" fill="#fffafc"/>
+          </svg>
+          <form class="lock-form" id="lockForm" novalidate>
+            <label class="lock-label" for="lockInput">Mật khẩu của Angel ♡</label>
+            <input class="lock-input" id="lockInput" type="text" inputmode="numeric" pattern="[0-9/]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="10" enterkeyhint="go" placeholder="DD/MM/YYYY" aria-describedby="lockHint lockMsg" />
+            <p class="lock-hint" id="lockHint">gợi ý: ngày sinh của Angel ♡</p>
+            <button class="lock-btn" id="lockBtn" type="submit">Mở khóa ♡</button>
+            <p class="lock-msg" id="lockMsg" aria-live="polite"></p>
+          </form>
+          <small class="lock-note">Chỉ nhập số thôi nè, dấu / sẽ tự hiện khi N gõ ♡</small>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ SCREEN 1 · Phong bì đóng ============ -->
-    <section class="screen active" id="s1" aria-label="Phong bì thư">
+    <section class="screen" id="s1" aria-label="Phong bì thư">
       <div class="stars" aria-hidden="true">
         <svg class="star" style="left:6%;top:12%" width="26" height="26" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
         <svg class="star cream" style="left:14%;top:30%" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
@@ -1159,7 +1259,8 @@
         var screens = document.querySelectorAll(".screen");
         var dotBtns = document.querySelectorAll(".dots button");
         var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-        var currentScreen = "s1";
+        var currentScreen = "s0";
+        var unlocked = false;
         function applyGo(id) {
           screens.forEach(function (s) {
             var on = s.id === id;
@@ -1197,6 +1298,7 @@
         }
         /* Chuyển màn: View Transitions API làm chính, GSAP làm fallback + nâng cao */
         function go(id) {
+          if (!unlocked && id !== "s0") return;
           var finish = function () {
             burstSparkles(window.innerWidth / 2, 120, 6);
             if (id === "s5") fireFinaleConfetti();
@@ -1347,6 +1449,7 @@
           if (progressEl) progressEl.setAttribute("aria-valuenow", Math.floor(c));
         }
         function playMusic() {
+          if (!unlocked) return;
           musicWanted = true;
           if (!audio) return;
           fixAudioSrc();
@@ -1397,13 +1500,106 @@
         toggle.addEventListener("click", function () {
           if (audio && !audio.paused) { pauseMusic(); } else { playMusic(); burstSparkles(window.innerWidth / 2, window.innerHeight - 90, 8); }
         });
-        if (hint) { hint.classList.add("show"); setTimeout(function () { hint.classList.remove("show"); }, 6000); }
+        /* Gợi ý nhạc chỉ hiện sau khi mở khóa (xem phần khóa mật khẩu bên dưới) */
         // Chạm ở đâu trên trang cũng thử bật nhạc (trình duyệt chỉ cho phát tiếng sau khi chạm)
         document.addEventListener("pointerdown", function (e) {
           if (e.target.closest && e.target.closest(".music-dock")) return;
           if (musicWanted && audio && audio.paused) playMusic();
         });
         renderMusic();
+
+        // Khóa mật khẩu: chỉ nhập số, tự định dạng DD/MM/YYYY khi gõ
+        var lockForm = document.getElementById("lockForm");
+        var lockInput = document.getElementById("lockInput");
+        var lockBtn = document.getElementById("lockBtn");
+        var lockCard = document.getElementById("lockCard");
+        var lockMsg = document.getElementById("lockMsg");
+        var lockTries = 0;
+        var lockWrongMsgs = [
+          "Chưa đúng rồi Angel ơi, thử lại nhé ♡",
+          "Hmm, ngày này chưa phải nè. Gợi ý ở trên đó ♡",
+          "Suýt nữa thôi, N nghĩ kỹ lại ngày đặc biệt của mình nhé ♡"
+        ];
+        function lockDigits() {
+          return (lockInput.value || "").replace(/\D/g, "").slice(0, 8);
+        }
+        if (lockInput) {
+          lockInput.addEventListener("input", function () {
+            var d = lockDigits();
+            var shown = d;
+            if (d.length > 4) shown = d.slice(0, 2) + "/" + d.slice(2, 4) + "/" + d.slice(4);
+            else if (d.length > 2) shown = d.slice(0, 2) + "/" + d.slice(2);
+            if (lockInput.value !== shown) lockInput.value = shown;
+            if (lockMsg && lockMsg.classList.contains("err")) {
+              lockMsg.textContent = "";
+              lockMsg.classList.remove("err");
+            }
+          });
+        }
+        /* Chỉ giữ bản băm của mật khẩu, không để ngày sinh dạng chữ rõ trong trang */
+        var LOCK_HASH = "91e213e7ba7b896e989d8f8851b9251fa56b220b05eaea85f42a761edcdc29de";
+        function lockFallback(digits) {
+          var h = 0x811c9dc5;
+          var s = "angel-lock:" + digits;
+          for (var i = 0; i < s.length; i++) {
+            h ^= s.charCodeAt(i);
+            h = Math.imul(h, 0x01000193) >>> 0;
+          }
+          return h === 4257700640;
+        }
+        function lockCheck(digits, cb) {
+          if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+            window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(digits)).then(function (buf) {
+              var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) {
+                return ("0" + b.toString(16)).slice(-2);
+              }).join("");
+              cb(hex === LOCK_HASH);
+            }).catch(function () { cb(lockFallback(digits)); });
+          } else {
+            cb(lockFallback(digits));
+          }
+        }
+        if (lockForm) {
+          lockForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (unlocked) return;
+            lockCheck(lockDigits(), function (ok) {
+            if (ok) {
+              unlocked = true;
+              lockCard.classList.remove("shake");
+              lockCard.classList.add("unlocked");
+              lockInput.disabled = true;
+              lockBtn.disabled = true;
+              lockBtn.textContent = "Đã mở khóa ♡";
+              lockMsg.classList.remove("err");
+              lockMsg.textContent = "Đúng rồi nè Angel ♡ Đang mở phong bì cho N…";
+              var lockTitle = document.querySelector("#s0 .lock-title");
+              var lockSub = document.querySelector("#s0 .lock-sub");
+              if (lockTitle) lockTitle.textContent = "Hello, Angel ♡";
+              if (lockSub) lockSub.textContent = "Mở khóa thành công rồi nè, phong bì của D đang chờ N đó ♡";
+              var r = lockCard.getBoundingClientRect();
+              burstHearts(r.left + r.width / 2, r.top + 90, 18);
+              burstSparkles(r.left + r.width / 2, r.top + 90, 16);
+              fireFinaleConfetti();
+              setTimeout(function () {
+                document.body.classList.remove("locked");
+                go("s1");
+                if (hint) { hint.classList.add("show"); setTimeout(function () { hint.classList.remove("show"); }, 6000); }
+              }, reduceMotion ? 250 : 1500);
+            } else {
+              lockMsg.textContent = lockWrongMsgs[lockTries % lockWrongMsgs.length];
+              lockTries++;
+              lockMsg.classList.add("err");
+              lockCard.classList.remove("shake");
+              void lockCard.offsetWidth;
+              lockCard.classList.add("shake");
+              if (!reduceMotion && navigator.vibrate) { try { navigator.vibrate(50); } catch (err) {} }
+              lockInput.focus();
+              try { lockInput.setSelectionRange(lockInput.value.length, lockInput.value.length); } catch (err) {}
+            }
+            });
+          });
+        }
 
         // Envelope opening
         var openBtn = document.getElementById("openBtn");
@@ -1477,8 +1673,26 @@
         var lbCount = document.getElementById("lbCount");
         var lbIndex = 0;
         var albumVideo = document.getElementById("albumVideo");
+        /* Bản xuất file đơn (GitHub Pages/QR) nhúng video dạng data:application/octet-stream
+           khiến video trắng/không phát được, giống lỗi nhạc trước đây.
+           Đổi lại đúng video/mp4 trước khi phát, ở cả lưới album lẫn lightbox. */
+        function fixVideoSrc(v) {
+          if (!v) return;
+          v.muted = true;
+          v.volume = 0;
+          var src = v.getAttribute("src") || "";
+          if (src.indexOf("data:") === 0 && src.indexOf("data:video/") !== 0) {
+            var comma = src.indexOf(",");
+            if (comma > 0) {
+              v.setAttribute("src", "data:video/mp4;base64," + src.slice(comma + 1));
+              try { v.load(); } catch (e) {}
+            }
+          }
+        }
+        document.querySelectorAll("video").forEach(function (v) { fixVideoSrc(v); });
         function playMuted(v) {
           if (!v) return;
+          fixVideoSrc(v);
           v.muted = true;
           v.volume = 0;
           var p = v.play();
@@ -1503,7 +1717,9 @@
           if (vid) {
             lbImg.style.display = "none";
             lbVideo.style.display = "";
+            fixVideoSrc(vid);
             if (lbVideo.getAttribute("src") !== vid.getAttribute("src")) lbVideo.src = vid.getAttribute("src");
+            fixVideoSrc(lbVideo);
             playMuted(lbVideo);
           } else {
             lbVideo.pause();
